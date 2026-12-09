@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10233f"><title>論文単語帳</title>
+<style>
+:root{color-scheme:light;--navy:#10233f;--blue:#245b9e;--bg:#f3f6fb;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033}
+header{background:var(--navy);color:white;padding:20px 18px 18px}header h1{font-size:20px;margin:0 0 5px}header p{margin:0;color:#c9d7ea;font-size:13px}
+main{max-width:680px;margin:auto;padding:16px 14px 34px}.stats{display:flex;gap:8px;margin:0 0 14px}.stat{background:white;border-radius:12px;padding:10px 12px;flex:1;text-align:center;box-shadow:0 2px 8px #13294b0c}.stat b{display:block;font-size:20px;color:var(--blue)}.stat small{color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button,select{font:inherit;border:0;border-radius:10px;padding:11px 13px;background:white;color:#172033}button.primary{background:var(--blue);color:white}button:active{transform:scale(.98)}
+.card{background:white;border-radius:20px;padding:22px 20px;min-height:340px;box-shadow:0 8px 28px #13294b12;display:flex;flex-direction:column;justify-content:space-between}
+.count{color:var(--muted);font-size:13px}.term{font-size:clamp(27px,7vw,38px);font-weight:750;letter-spacing:-.5px;margin:20px 0 8px;overflow-wrap:anywhere}.meaning{font-size:20px;color:var(--blue);font-weight:650}.hint{font-size:13px;color:var(--muted);margin-top:14px}
+.example{border-top:1px solid #e8edf4;padding-top:15px;margin-top:22px}.example p{line-height:1.65;margin:7px 0}.paperTag{display:inline-block;background:#edf3fb;color:#245b9e;border-radius:6px;padding:3px 7px;margin:3px 4px 3px 0;font-size:11px}.exampleEntry{padding:8px 0;border-bottom:1px solid #edf0f5}.exampleEntry:last-child{border-bottom:0}.term-highlight{background:#ffe08a;color:#7a3e00;font-weight:800;border-radius:3px;padding:0 2px}.example .en{font-weight:600}.example .ja{color:#536176;font-size:14px}.editbox{border-top:1px solid #e8edf4;margin-top:14px;padding-top:12px;display:grid;gap:8px}.editbox label{font-size:13px;color:var(--muted)}.editbox input,.editbox textarea{display:block;width:100%;font:inherit;border:1px solid #d8e0eb;border-radius:8px;padding:9px;margin-top:4px;background:#fff;color:#172033}.editbox textarea{min-height:64px;resize:vertical}.editbox button{justify-self:start;background:#edf3fb;color:#173b68}.hidden{display:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.actions button{padding:14px}.wide{width:100%;margin-top:9px}
+.list{margin-top:22px;background:white;border-radius:16px;padding:14px}.list h2{font-size:16px;margin:0 0 10px}.item{padding:10px 2px;border-top:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px;font-size:14px}.item small{color:var(--muted)}
+.listTools{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.listTools input,.listTools select{width:100%;border:1px solid #d8e0eb;border-radius:9px;padding:10px;background:white;color:#172033}.item{align-items:center}.item button{padding:7px 10px;background:#edf3fb;color:#173b68;white-space:nowrap}.itemMain{min-width:0;overflow-wrap:anywhere}.itemMain b{display:block}.itemMain small{display:block;margin-top:3px}
+#listPage{max-width:680px}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.pagination button{background:#edf3fb;color:#173b68;padding:9px 10px;font-size:13px}
+.pagination button:disabled{opacity:.4}
+#pageInfo{font-size:13px;color:var(--muted);white-space:nowrap}
+.dataGroup{border-top:1px solid #edf0f5;padding:12px 0}
+.dataGroup h3{font-size:14px;margin:0 0 9px}
+.dataGroup .syncbuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sync{margin-top:16px;background:white;border-radius:16px;padding:15px;box-shadow:0 2px 8px #13294b0c}.sync h2{font-size:16px;margin:0 0 7px}.sync p{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0 12px}.sync .syncbuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sync .syncbuttons button{line-height:1.35;padding:12px 8px}.status{font-size:13px;margin-top:10px;min-height:1.5em;color:var(--blue)}.sync input{display:none}
+footer{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 3px}
+@media(min-width:600px){main{padding-top:22px}.card{padding:28px;min-height:380px}}
+
+header{position:sticky;top:0;z-index:20;padding:12px 14px 10px;box-shadow:0 2px 10px #10233f22}
+header h1{font-size:18px;margin:0 0 9px}
+.appNav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.appNav button{padding:9px 6px;border-radius:9px;background:#29415f;color:#eaf1fa;font-size:14px}
+.appNav button.active{background:white;color:var(--navy);font-weight:750}
+main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;display:flex;flex-direction:column;padding:10px 12px 12px}
+#studyView{min-height:0;flex:1;display:flex;flex-direction:column;overflow:hidden}
+#listPage,#dataPage{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;margin-top:0}
+#listPage h2,#dataPage h2{position:sticky;top:-15px;background:white;padding:4px 0 10px;z-index:2}
+.stats{flex-shrink:0;margin-bottom:8px}
+#studyToolbar{flex-shrink:0;gap:6px;margin-bottom:8px}
+#studyToolbar button{padding:8px 10px;font-size:13px}
+.card{min-height:0;height:100%;flex:1;overflow:hidden;padding:14px;gap:8px}
+.card>div:first-child{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px}
+.card>div:last-child{flex-shrink:0;background:white;padding-top:6px}
+.studyControls{display:flex;flex-direction:column;gap:7px}
+.studyControls .wide{margin-top:0}
+.actions{margin-top:0;gap:8px}
+.actions button{padding:12px 10px;min-height:46px}
+.navActions{display:grid;grid-template-columns:1fr 1fr}
+#grade{display:grid;grid-template-columns:1fr 1fr}
+#hideAnswerRow{display:block}
+#hideAnswerRow button{width:100%}
+#master{justify-self:center;max-width:220px;width:72%;grid-column:1/-1;margin:0 auto}
+#editToggle{grid-column:1/-1}
+#editBox{overflow:visible}
+.hidden{display:none!important}
+\n</style></head><body>
+<header>
+<h1>論文単語帳</h1>
+<nav class="appNav" aria-label="画面切り替え">
+<button type="button" id="navStudy" class="active">学習</button>
+<button type="button" id="navList">単語一覧</button>
+<button type="button" id="navData">データ管理</button>
+</nav>
+</header>
+<main>
+<div id="studyView">
+<div class="stats"><div class="stat"><b id="total">35</b><small>全単語</small></div><div class="stat"><b id="known">0</b><small>覚えた</small></div><div class="stat"><b id="left">35</b><small>未習得</small></div></div>
+<div class="toolbar" id="studyToolbar"><button class="primary" id="shuffle">🔀 シャッフル</button><button id="unlearned">未習得だけ</button><button id="all">全単語</button><button id="openList">📚 単語一覧</button><button id="openData">📂 データ管理</button></div>
+<section class="card">
+<div><div class="count" id="count"></div><div class="term" id="term"></div><div class="meaning hidden" id="meaning"></div><div class="example" id="example"><p class="en" id="en"></p><p class="ja" id="ja"></p><p class="ja" id="sourceInfo"></p><div class="editbox hidden" id="editBox"><label>日本語訳<input id="editMeaning" type="text" placeholder="日本語訳を入力"></label><label>例文の日本語訳<textarea id="editJa" placeholder="例文の訳を入力"></textarea></label><button type="button" id="saveEdit">訳を保存</button><span class="status" id="editStatus"></span></div></div></div>
+<div class="studyControls">
+<button class="primary wide" id="reveal">答えを見る</button>
+<div class="actions hidden" id="grade">
+<button id="editToggle">編集する</button>
+<button class="primary" id="master">覚えた ✓</button>
+</div>
+<div class="actions hidden" id="hideAnswerRow">
+<button id="hideAnswer">答えを隠す</button>
+</div>
+<div class="actions navActions">
+<button id="prev">← 前へ</button>
+<button id="next">次へ →</button>
+</div>
+</div>
+</section>
+</div>
+<section id="listPage" class="sync hidden">
+<button id="backStudyTop" class="primary wide">学習画面に戻る</button>
+<h2>📚 単語一覧</h2>
+<div class="listTools">
+<input id="listSearch" type="search" placeholder="英語・日本語訳で検索">
+<select id="listSort" aria-label="並び順">
+<option value="term">英語順（A→Z）</option><option value="termDesc">英語順（Z→A）</option>
+<option value="meaning">日本語訳順</option><option value="mastered">未習得を先に</option>
+</select>
+<select id="paperFilter" aria-label="論文で絞り込み">
+<option value="">すべての論文</option>
+</select>
+</div>
+<div id="items"></div>
+<div class="pagination">
+<button id="listPrev">← 前の20語</button><span id="pageInfo" aria-live="polite"></span><button id="listNext">次の20語 →</button>
+</div>
+<button id="backStudy" class="primary wide">学習画面に戻る</button>
+</section>
+<section class="sync hidden" id="dataPage">
+<h2>📂 データ管理</h2>
+<p>CSV：単語を追加します。<br>JSON：単語・訳・例文・学習状況を保存／復元します。</p>
+<div class="dataGroup">
+<h3>CSV読み込み</h3>
+<button class="primary wide" id="choosePdfCsv">CSVファイルを読み込む</button>
+<input id="pdfCsvFile" type="file" accept=".csv,text/csv">
+<div class="status" id="pdfImportStatus" role="status" aria-live="polite"></div>
+</div>
+<div class="dataGroup">
+<h3>JSONバックアップ</h3>
+<div class="syncbuttons"><button class="primary" id="exportVocab">JSONを書き出す</button><button id="importVocab">JSONを読み込む</button></div>
+<input id="vocabFile" type="file" accept=".json,application/json">
+<div class="status" id="dataStatus" role="status" aria-live="polite"></div>
+</div>
+<button id="backStudyData" class="primary wide">学習画面に戻る</button>
+</section>
+
+</main>
+<script>
+const initialWords = [["allows for","～を可能にする、～を許容する","representation allows for accurate, dynamic approximations via rank rounding.","この表現により、ランク丸めを通じて、正確で動的な近似が可能になる。","2021_C_1.PDFp3.pdf","1"],["so far","これまでのところ、現時点まで","Low-rank tensor decompositions have also been considered in the context of parameter-dependent CMEs, however, with limited applications so far.","パラメータ依存の化学マスター方程式（CME）の文脈でも低ランクテンソル分解が検討されてきたが、これまでの応用例は限られている。","2021_C_1.PDFp3.pdf","1"],["considering","～を考慮すると／～を検討する","10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.","例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。","2021_C_1.PDFp3.pdf","1"],["quantitatively","定量的に","10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.","例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。","2021_C_1.PDFp3.pdf","1"],["time course data","時系列データ","This requires the solution of an inverse problem, where it is often necessary to estimate the rate parameters of a structurally known candidate system from time course data.","これには逆問題を解く必要があり、その際、構造が既知の候補システムについて、時系列データから反応速度パラメータを推定しなければならないことが多い。","2021_C_1.PDFp3.pdf","1"],["central limit theorem","中心極限定理","When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.","観測細胞数が少ない場合、標準的なモーメントベースの手法は機能しなくなる。これは、標本モーメントの尤度関数を計算する際に中心極限定理に依存しているためである。","2021_C_1.PDFp3.pdf","1"],["likelihood function","尤度関数","When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.","観測細胞数が少ない場合、標準的なモーメントベースの手法は機能しなくなる。これは、標本モーメントの尤度関数を計算する際に中心極限定理に依存しているためである。","2021_C_1.PDFp3.pdf","1"],["path likelihood","経路尤度","19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.","このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。","2021_C_1.PDFp3.pdf","1"],["principled","原理に基づいた、理論的に妥当な","19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.","このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。","2021_C_1.PDFp3.pdf","1"],["multiple times","複数回","Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.","残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。","2021_C_1.PDFp3.pdf","1"],["configurations","構成（条件の組み合わせ）","Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.","残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。","2021_C_1.PDFp3.pdf","1"],["underlying","根底にある、基礎となる","23,24 The underlying approximations are not applicable to systems with a low copy number of species, such as single genes, while reducing the computational demand significantly.","これらの近似は、単一遺伝子のように分子種のコピー数が少ないシステムには適用できない一方で、計算量を大幅に削減する。","2021_C_1.PDFp3.pdf","1"],["particle","粒子（particle filteringにおける粒子）","Alternatively, approximate likelihoods can be computed via particle filtering.","別の方法として、粒子フィルタリングによって近似尤度を計算できる。","2021_C_1.PDFp3.pdf","1"],["expression","表式、表現","25 For Bayesian parameter inference, the approximate likelihood expression is typically used within a Markov chain Monte Carlo (MCMC) scheme.","ベイズパラメータ推論では通常、近似尤度の表式をマルコフ連鎖モンテカルロ（MCMC）法の枠組みの中で用いる。","2021_C_1.PDFp3.pdf","1"],["augmented","拡張された","Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.","別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。","2021_C_1.PDFp3.pdf","1"],["allowing for","～を可能にして","Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.","別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。","2021_C_1.PDFp3.pdf","1"],["sequential","逐次的な","Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.","別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。","2021_C_1.PDFp3.pdf","1"],["exploiting","～を活用して","In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.","本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。","2021_C_1.PDFp3.pdf","1"],["joint distribution","同時分布","In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.","本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。","2021_C_1.PDFp3.pdf","1"],["assembling","組み立てること、構築すること","For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.","そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。","2021_C_1.PDFp3.pdf","1"],["corresponding","対応する","For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.","そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。","2021_C_1.PDFp3.pdf","1"],["with respect to","～に関して、～に対して","The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.","TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。","2021_C_1.PDFp3.pdf","1"],["numerically robust","数値的に頑健な","The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.","TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。","2021_C_1.PDFp3.pdf","1"],["by means of","～を用いて、～によって","The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.","パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。","2021_C_1.PDFp3.pdf","1"],["formulation","定式化","The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.","パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。","2021_C_1.PDFp3.pdf","1"],["employed","用いられる、採用される","The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.","パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。","2021_C_1.PDFp3.pdf","1"],["derive","導出する","The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.","パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。","2021_C_1.PDFp3.pdf","1"],["seamlessly","シームレスに、円滑に","Since typically every reaction is governed by an individual rate constant, the parameters can be seamlessly included in the tensor representation, thus allowing for efficiently solving the joint system.","通常、各反応は個別の速度定数によって支配されるため、パラメータをテンソル表現に円滑に組み込むことができ、それによって連立システムを効率的に解ける。","2021_C_1.PDFp3.pdf","1"],["joint","同時の、結合された","In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.","本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。","2021_C_1.PDFp3.pdf","1"],["system","系、システム","The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.","パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。","2021_C_1.PDFp3.pdf","1"],["smoothing","平滑化","Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.","続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。","2021_C_1.PDFp3.pdf","1"],["synthetic","合成の","single forward–backward pass, as demonstrated on several synthetic examples.","いくつかの人工的な例で示すように、前向き・後ろ向きの1回のパスで処理できる。","2021_C_1.PDFp3.pdf","1"],["Subsequently","その後、続いて","Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.","続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。","2021_C_1.PDFp3.pdf","1"],["validate","検証する","V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.","第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。","2021_C_1.PDFp3.pdf","1"],["showcase","示す、実証して見せる","V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.","第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。","2021_C_1.PDFp3.pdf","1"]];
+let words=JSON.parse(localStorage.getItem('paper2021-p3-vocab-master')||'null')||initialWords;
+let order=words.map((_,i)=>i), pos=0, shown=false, onlyNew=false, listPageNumber=0;
+let mastered=JSON.parse(localStorage.getItem('paper2021-p3-vocab-mastered')||'[]');
+// 旧版で保存されていたインデックス形式の進捗を、語句ベースに移行
+if(mastered.length && typeof mastered[0]==='number') mastered=mastered.map(i=>initialWords[i]?.[0]).filter(Boolean);
+function saveVocab(){localStorage.setItem('paper2021-p3-vocab-master',JSON.stringify(words));}
+function saveMastered(){localStorage.setItem('paper2021-p3-vocab-mastered',JSON.stringify(mastered));}
+function termKey(t){return String(t||'').trim().toLocaleLowerCase();}
+function canonicalSource(s){
+ const value=String(s||'').trim();
+ if(/^2021_C_1(?:[._-]|$)/i.test(value) || /2021_C_1.*\\.pdf$/i.test(value)){
+  return '2021_TT approximation of the CME and parameter inference';
+ }
+ return value;
+}
+function escapeHtml(text){return String(text||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function highlightTerm(text,term){
+ const safe=escapeHtml(text),escaped=String(term||'').trim().replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');
+ if(!escaped)return safe;
+ const re=new RegExp('('+escaped+')','gi');
+ return safe.replace(re,'<mark class="term-highlight">$1</mark>');
+}
+
+function getExamples(w){
+ if(Array.isArray(w[6])&&w[6].length)return w[6].filter(x=>x&&typeof x==='object').map(x=>({...x,source:canonicalSource(x.source)}));
+ if(w[2]||w[3]||w[4])return [{source:canonicalSource(w[4]||''),page:w[5]||'',en:w[2]||'',ja:w[3]||''}];
+ return [];
+}
+function normalizeWord(w){
+ const examples=getExamples(w);
+ const sources=[...new Set([...(Array.isArray(w[7])?w[7]:[]).map(canonicalSource),...examples.map(x=>x.source).filter(Boolean)])];
+ return [w[0],w[1]||'',w[2]||'',w[3]||'',canonicalSource(w[4]||''),w[5]||'',examples,sources];
+}
+function mergeExample(word,example){
+ example={...example,source:canonicalSource(example.source)};
+ const list=getExamples(word);
+ const key=x=>[canonicalSource(x.source),x.page||'',(x.en||'').trim()].join('|');
+ if((example.en||example.source||example.page)&&!list.some(x=>key(x)===key(example)))list.push(example);
+ word[6]=list;
+ word[7]=[...new Set([...(word[7]||[]),example.source].filter(Boolean))];
+ if(!word[2]&&example.en)word[2]=example.en;
+ if(!word[3]&&example.ja)word[3]=example.ja;
+ if(!word[4]&&example.source)word[4]=example.source;
+ if(!word[5]&&example.page)word[5]=example.page;
+}
+words=words.map(normalizeWord);
+words.forEach(w=>{w[4]=canonicalSource(w[4]);w[7]=[...new Set([...(w[7]||[]).map(canonicalSource),...getExamples(w).map(x=>x.source).filter(Boolean)])];w[6]=getExamples(w);});
+saveVocab();
+
+const $=id=>document.getElementById(id);
+function current(){return words[order[pos]]}
+function updateStats(){$('total').textContent=words.length;$('known').textContent=mastered.length;$('left').textContent=words.length-mastered.length}
+function render(){
+ if(!order.length)return;
+ const w=current();shown=false;
+ $('count').textContent=`${pos+1} / ${order.length}`;
+ $('term').textContent=w[0];$('meaning').textContent=w[1]||'（日本語訳未入力）';$('meaning').classList.add('hidden');
+ $('example').classList.remove('hidden');
+ const ex=getExamples(w);
+ $('en').innerHTML=ex.map(x=>`<div class="exampleEntry">${highlightTerm(x.en||'',w[0])}</div>`).join('');
+ $('ja').textContent='';
+ $('sourceInfo').textContent='出典：'+[...new Set([...(w[7]||[]),...ex.map(x=>x.source).filter(Boolean)])].join(' ／ ');
+ $('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
+ $('reveal').classList.remove('hidden');$('grade').classList.add('hidden');$('hideAnswerRow').classList.add('hidden');
+ $('items').replaceChildren();updateStats();
+}
+function reveal(){
+ shown=true;const w=current();$('meaning').classList.remove('hidden');$('meaning').textContent=w[1]||'（日本語訳未入力）';
+ const ex=getExamples(w);
+ $('en').innerHTML=ex.map(x=>`<div class="exampleEntry">${highlightTerm(x.en||'',w[0])}</div>`).join('');
+ $('ja').textContent=ex.map(x=>x.ja||'').filter(Boolean).join('\\n\\n');
+ $('editMeaning').value=w[1]||'';$('editJa').value=w[3]||'';$('editStatus').textContent='';
+ $('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
+ $('reveal').classList.add('hidden');$('grade').classList.remove('hidden');$('hideAnswerRow').classList.remove('hidden');
+}
+function move(d){pos=(pos+d+order.length)%order.length;render()}
+function hideAnswer(){
+ shown=false;
+ $('meaning').classList.add('hidden');$('meaning').textContent='';
+ $('en').innerHTML=getExamples(current()).map(x=>`<div class="exampleEntry">${highlightTerm(x.en||'',current()[0])}</div>`).join('');
+ $('ja').textContent='';$('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
+ $('grade').classList.add('hidden');$('hideAnswerRow').classList.add('hidden');$('reveal').classList.remove('hidden');
+}
+$('reveal').onclick=reveal;$('hideAnswer').onclick=hideAnswer;$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('editToggle').onclick=()=>{const box=$('editBox');const open=box.classList.contains('hidden');box.classList.toggle('hidden',!open);$('editToggle').textContent=open?'編集を閉じる':'編集する';};
+
+$('saveEdit').onclick=()=>{const w=words[order[pos]];w[1]=$('editMeaning').value.trim();w[3]=$('editJa').value.trim();if(getExamples(w).length)getExamples(w)[0].ja=w[3];saveVocab();$('meaning').textContent=w[1];$('ja').textContent=w[3]||'（例文の日本語訳は未入力です）';$('editStatus').textContent='訳を保存しました。';$('editBox').classList.add('hidden');$('editToggle').textContent='編集する';$('ja').textContent=getExamples(w).map(x=>x.ja||'').filter(Boolean).join('\\n\\n');renderListOnly();};
+function renderListOnly(){
+ const q=($('listSearch')?.value||'').trim().toLowerCase(),sort=$('listSort')?.value||'term',paper=$('paperFilter')?.value||'';
+ const papers=[...new Set(words.flatMap(w=>[...(w[7]||[]),...getExamples(w).map(x=>x.source).filter(Boolean)]))].sort((a,b)=>a.localeCompare(b));
+ const filter=$('paperFilter'),old=filter.value;filter.replaceChildren(new Option('すべての論文',''));
+ papers.forEach(p=>filter.add(new Option(p,p)));filter.value=papers.includes(old)?old:'';
+ const data=words.map((w,i)=>({w,i})).filter(o=>{
+  const ex=getExamples(o.w),src=[...(o.w[7]||[]),...ex.map(x=>x.source)].join(' ');
+  return (!paper||src.split(' ').includes(paper)||src.includes(paper))&&(!q||(o.w[0]+' '+o.w[1]+' '+ex.map(x=>x.en+' '+x.ja).join(' ')+' '+src).toLowerCase().includes(q));
+ });
+ data.sort((a,b)=>sort==='termDesc'?b.w[0].localeCompare(a.w[0]):sort==='meaning'?a.w[1].localeCompare(b.w[1]):sort==='paper'?((a.w[7]||[])[0]||'').localeCompare((b.w[7]||[])[0]||'')||a.w[0].localeCompare(b.w[0]):sort==='mastered'?(mastered.includes(a.w[0])-mastered.includes(b.w[0]))||a.w[0].localeCompare(b.w[0]):a.w[0].localeCompare(b.w[0]));
+ const pageSize=20,totalPages=Math.max(1,Math.ceil(data.length/pageSize));
+ listPageNumber=Math.min(Math.max(0,listPageNumber),totalPages-1);
+ const pageItems=data.slice(listPageNumber*pageSize,(listPageNumber+1)*pageSize);
+ $('items').replaceChildren();
+ pageItems.forEach(({w,i})=>{
+  const item=document.createElement('div');item.className='item';
+  const left=document.createElement('span');left.className='itemMain';
+  const term=document.createElement('b');term.textContent=w[0];
+  const meaning=document.createElement('small');meaning.textContent=w[1]||'（日本語訳未入力）';
+  const examples=document.createElement('small');examples.textContent=getExamples(w).map(x=>x.en).filter(Boolean).join(' ／ ');
+  const tags=document.createElement('small');tags.textContent='論文：'+[...new Set([...(w[7]||[]),...getExamples(w).map(x=>x.source).filter(Boolean)])].join('、');
+  left.append(term,meaning,examples,tags);
+  const right=document.createElement('button');right.type='button';right.textContent=mastered.includes(w[0])?'✓ 覚えた':'学習する';
+  right.onclick=()=>{onlyNew=false;order=words.map((_,n)=>n);pos=order.indexOf(i);showStudy();render();};
+  item.append(left,right);$('items').append(item);
+ });
+ $('pageInfo').textContent=`${listPageNumber+1} / ${totalPages} ページ（${data.length}語）`;
+ $('listPrev').disabled=listPageNumber===0;$('listNext').disabled=listPageNumber>=totalPages-1;updateStats();
+}
+$('master').onclick=()=>{let i=order[pos];if(!mastered.includes(words[i][0]))mastered.push(words[i][0]);saveMastered();if(onlyNew){order=order.filter(x=>x!==i);pos=pos%Math.max(1,order.length);if(!order.length){$('term').textContent='未習得の単語はありません！';$('meaning').classList.add('hidden');$('example').classList.add('hidden');$('count').textContent='完了';$('reveal').classList.add('hidden');$('grade').classList.add('hidden');updateStats();return}}else move(1);render()};
+$('shuffle').onclick=()=>{order.sort(()=>Math.random()-.5);pos=0;render()};
+$('unlearned').onclick=()=>{onlyNew=true;order=words.map((_,i)=>i).filter(i=>!mastered.includes(words[i][0]));pos=0;render()};
+$('all').onclick=()=>{onlyNew=false;order=words.map((_,i)=>i);pos=0;render()};
+// PDF抽出CSVの読み込み。引用符・改行を含むCSVにも対応
+$('choosePdfCsv').onclick=()=>$('pdfCsvFile').click();
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){quoted=false;}else{field+=c;}}
+  else if(c==='"'){quoted=true;}
+  else if(c===','){row.push(field);field='';}
+  else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}
+  else if(c!=='\r'){field+=c;}
+ }
+ row.push(field);if(row.some(x=>x!==''))rows.push(row);return rows;
+}
+$('pdfCsvFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const text=await file.text();const rows=parseCSV(text.replace(/^\uFEFF/,''));
+  if(rows.length<2)throw new Error('CSVに登録データがありません。');
+  const header=rows[0].map(x=>x.trim());
+  const idx={term:header.indexOf('単語・熟語'),meaning:header.indexOf('日本語訳'),context:header.indexOf('原文'),exampleJa:header.indexOf('例文日本語訳')>=0?header.indexOf('例文日本語訳'):header.indexOf('例文の日本語訳'),source:header.indexOf('出典'),page:header.indexOf('ページ')};
+  if(idx.term<0||idx.meaning<0||idx.context<0||idx.source<0||idx.page<0)throw new Error('CSVの列名が想定と異なります。修正版CSVを選択してください。');
+  const byKey=new Map(words.map(w=>[termKey(w[0]),w]));let added=0,dupes=0;
+  for(const r of rows.slice(1)){
+   const term=(r[idx.term]||'').trim();if(!term)continue;
+   const key=termKey(term);const meaning=(r[idx.meaning]||'').trim();const context=(r[idx.context]||'').trim();const exampleJa=idx.exampleJa>=0?(r[idx.exampleJa]||'').trim():'';const source=(r[idx.source]||'').trim();const page=(r[idx.page]||'').trim();
+   if(byKey.has(key)){const old=byKey.get(key);if(!old[1]&&meaning)old[1]=meaning;mergeExample(old,{source,page,en:context,ja:exampleJa});dupes++;continue;}
+   const nw=normalizeWord([term,meaning,context,exampleJa,source,page]);mergeExample(nw,{source,page,en:context,ja:exampleJa});byKey.set(key,nw);added++;
+  }
+  words=Array.from(byKey.values());saveVocab();order=words.map((_,i)=>i);pos=Math.max(0,words.length-added);render();
+  $('pdfImportStatus').textContent=`読み込み完了：CSV ${rows.length-1} 行／新規登録 ${added} 語／重複 ${dupes} 語。原文・出典・ページも保存しました。`;
+ }catch(err){$('pdfImportStatus').textContent='読み込みできませんでした：'+err.message;}
+ e.target.value='';
+});
+$('exportVocab').onclick=()=>{
+ const payload={format:'tensor-product-vocab-master',version:2,exportedAt:new Date().toISOString(),words,mastered};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='vocab_master.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $('dataStatus').textContent='JSONを書き出しました。';
+};
+$('importVocab').onclick=()=>$('vocabFile').click();
+$('vocabFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.format!=='tensor-product-vocab-master'||![1,2].includes(payload.version)||!Array.isArray(payload.words))throw new Error('単語データの形式が正しくありません。');
+  const byKey=new Map(words.map(w=>[termKey(w[0]),w]));
+  let added=0;
+  for(const raw of payload.words){if(!Array.isArray(raw)||!raw[0])continue;const w=normalizeWord(raw),k=termKey(w[0]);if(!byKey.has(k)){byKey.set(k,w);added++;}else{const old=byKey.get(k);if(!old[1])old[1]=w[1];for(const ex of getExamples(w))mergeExample(old,ex);}}
+  words=Array.from(byKey.values());saveVocab();order=words.map((_,i)=>i);pos=0;
+  if(Array.isArray(payload.mastered)){mastered=Array.from(new Set([...mastered,...payload.mastered])).filter(t=>words.some(w=>w[0]===t));saveMastered();}
+  render();
+  $('dataStatus').textContent=`JSONを読み込みました。新規追加 ${added} 語、合計 ${words.length} 語です。`;
+ }catch(err){$('dataStatus').textContent='読み込みできませんでした：'+err.message;}
+ e.target.value='';
+});
+function setView(view){
+ const study=view==='study',list=view==='list',data=view==='data';
+ $('studyView').classList.toggle('hidden',!study);
+ $('listPage').classList.toggle('hidden',!list);
+ $('dataPage').classList.toggle('hidden',!data);
+ $('navStudy').classList.toggle('active',study);
+ $('navList').classList.toggle('active',list);
+ $('navData').classList.toggle('active',data);
+ if(list){listPageNumber=0;renderListOnly();}
+ const panel=study?$('studyView'):list?$('listPage'):$('dataPage');
+ panel.scrollTop=0;
+}
+function showList(){setView('list');}
+function showData(){setView('data');}
+function showStudy(){setView('study');}
+$('navStudy').onclick=showStudy;
+$('navList').onclick=showList;
+$('navData').onclick=showData;
+$('openList').onclick=showList;$('openData').onclick=showData;
+$('listSearch').addEventListener('input',()=>{listPageNumber=0;renderListOnly();});
+$('listSort').addEventListener('change',()=>{listPageNumber=0;renderListOnly();});
+$('paperFilter').addEventListener('change',()=>{listPageNumber=0;renderListOnly();});
+$('listPrev').onclick=()=>{listPageNumber--;renderListOnly();};
+$('listNext').onclick=()=>{listPageNumber++;renderListOnly();};
+render();
+</script></body></html>

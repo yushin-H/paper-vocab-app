@@ -1,0 +1,676 @@
+{
+  "format": "tensor-product-vocab-master",
+  "version": 2,
+  "exportedAt": "2026-12-09T06:53:41.296Z",
+  "words": [
+    [
+      "allows for",
+      "～を可能にする、～を許容する",
+      "representation allows for accurate, dynamic approximations via rank rounding.",
+      "この表現により、ランク丸めを通じて、正確で動的な近似が可能になる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "representation allows for accurate, dynamic approximations via rank rounding.",
+          "ja": "この表現により、ランク丸めを通じて、正確で動的な近似が可能になる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "so far",
+      "これまでのところ、現時点まで",
+      "Low-rank tensor decompositions have also been considered in the context of parameter-dependent CMEs, however, with limited applications so far.",
+      "パラメータ依存の化学マスター方程式（CME）の文脈でも低ランクテンソル分解が検討されてきたが、これまでの応用例は限られている。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Low-rank tensor decompositions have also been considered in the context of parameter-dependent CMEs, however, with limited applications so far.",
+          "ja": "パラメータ依存の化学マスター方程式（CME）の文脈でも低ランクテンソル分解が検討されてきたが、これまでの応用例は限られている。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "considering",
+      "～を考慮すると／～を検討する",
+      "10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.",
+      "例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.",
+          "ja": "例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "quantitatively",
+      "定量的に",
+      "10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.",
+      "例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "10 For example, considering systems and synthetic biology, stochastic chemical kinetics are used to construct quantitatively predictive models of biomolecular circuits.",
+          "ja": "例えば、システム生物学や合成生物学では、生体分子回路の定量的な予測モデルを構築するために、確率化学反応速度論が用いられる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "time course data",
+      "時系列データ",
+      "This requires the solution of an inverse problem, where it is often necessary to estimate the rate parameters of a structurally known candidate system from time course data.",
+      "これには逆問題を解く必要があり、その際、構造が既知の候補システムについて、時系列データから反応速度パラメータを推定しなければならないことが多い。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "This requires the solution of an inverse problem, where it is often necessary to estimate the rate parameters of a structurally known candidate system from time course data.",
+          "ja": "これには逆問題を解く必要があり、その際、構造が既知の候補システムについて、時系列データから反応速度パラメータを推定しなければならないことが多い。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "central limit theorem",
+      "中心極限定理",
+      "When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.",
+      "観測細胞数が少ない場合、標準的なモーメントベースの手法は機能しなくなる。これは、標本モーメントの尤度関数を計算する際に中心極限定理に依存しているためである。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.",
+          "ja": "観測細胞数が少ない場合、標準的なモーメントベースの手法は機能しなくなる。これは、標本モーメントの尤度関数を計算する際に中心極限定理に依存しているためである。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "likelihood function",
+      "示す、実証して見せる",
+      "When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.",
+      "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "When the number of observed cells is small, standard moment-based methods break down because they rely on the central limit theorem to compute a likelihood function for sample moments.",
+          "ja": "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "path likelihood",
+      "経路尤度",
+      "19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.",
+      "このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.",
+          "ja": "このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "principled",
+      "原理に基づいた、理論的に妥当な",
+      "19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.",
+      "このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "19–21 In such a scenario, the inference based on the path likelihood of individual trajectories provides a principled way to extract more information from the data.",
+          "ja": "このような状況では、個々の軌跡の経路尤度に基づく推論によって、データからより多くの情報を抽出するための理論的に妥当な方法が得られる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "multiple times",
+      "複数回",
+      "Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.",
+      "残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.",
+          "ja": "残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "configurations",
+      "構成（条件の組み合わせ）",
+      "Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.",
+      "残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Unfortunately, these approaches are computationally challenging since they require integrating the CME multiple times for different parameter configurations.",
+          "ja": "残念ながら、これらの手法は、異なるパラメータ設定ごとにCMEを複数回積分する必要があるため、計算上の負担が大きい。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "underlying",
+      "根底にある、基礎となる",
+      "23,24 The underlying approximations are not applicable to systems with a low copy number of species, such as single genes, while reducing the computational demand significantly.",
+      "これらの近似は、単一遺伝子のように分子種のコピー数が少ないシステムには適用できない一方で、計算量を大幅に削減する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "23,24 The underlying approximations are not applicable to systems with a low copy number of species, such as single genes, while reducing the computational demand significantly.",
+          "ja": "これらの近似は、単一遺伝子のように分子種のコピー数が少ないシステムには適用できない一方で、計算量を大幅に削減する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "particle",
+      "粒子（particle filteringにおける粒子）",
+      "Alternatively, approximate likelihoods can be computed via particle filtering.",
+      "別の方法として、粒子フィルタリングによって近似尤度を計算できる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Alternatively, approximate likelihoods can be computed via particle filtering.",
+          "ja": "別の方法として、粒子フィルタリングによって近似尤度を計算できる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "expression",
+      "表式、表現",
+      "25 For Bayesian parameter inference, the approximate likelihood expression is typically used within a Markov chain Monte Carlo (MCMC) scheme.",
+      "ベイズパラメータ推論では通常、近似尤度の表式をマルコフ連鎖モンテカルロ（MCMC）法の枠組みの中で用いる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "25 For Bayesian parameter inference, the approximate likelihood expression is typically used within a Markov chain Monte Carlo (MCMC) scheme.",
+          "ja": "ベイズパラメータ推論では通常、近似尤度の表式をマルコフ連鎖モンテカルロ（MCMC）法の枠組みの中で用いる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "augmented",
+      "拡張された",
+      "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+      "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+          "ja": "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "allowing for",
+      "～を可能にして",
+      "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+      "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+          "ja": "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "sequential",
+      "逐次的な",
+      "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+      "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Alternatively, the parameters can be included into an augmented state space allowing for direct estimation via sequential Monte Carlo.",
+          "ja": "別の方法として、パラメータを拡張状態空間に組み込むことで、逐次モンテカルロ法による直接推定が可能になる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "exploiting",
+      "～を活用して",
+      "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+      "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+          "ja": "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "joint distribution",
+      "同時分布",
+      "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+      "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+          "ja": "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "assembling",
+      "組み立てること、構築すること",
+      "For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.",
+      "そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.",
+          "ja": "そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "corresponding",
+      "対応する",
+      "For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.",
+      "そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "For that purpose, we construct an explicit representation of the evolution operator in the TT format and show that it can be constructed without ever assembling the corresponding matrix.",
+          "ja": "そのために、時間発展演算子をTT形式で明示的に表現し、対応する行列を一度も組み立てることなく構築できることを示す。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "with respect to",
+      "～に関して、～に対して",
+      "The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.",
+      "TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.",
+          "ja": "TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "numerically robust",
+      "数値的に頑健な",
+      "The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.",
+      "TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The TT format has the advantage that the storage requirement scales linearly with respect to the number of dimensions while being a numerically robust tensor decomposition.",
+          "ja": "TT形式は、数値的に頑健なテンソル分解でありながら、記憶容量の必要量が次元数に対して線形に増加するという利点を持つ。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "by means of",
+      "～を用いて、～によって",
+      "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+      "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+          "ja": "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "formulation",
+      "定式化",
+      "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+      "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+          "ja": "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "employed",
+      "用いられる、採用される",
+      "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+      "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+          "ja": "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "derive",
+      "導出する",
+      "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+      "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+          "ja": "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "seamlessly",
+      "シームレスに、円滑に",
+      "Since typically every reaction is governed by an individual rate constant, the parameters can be seamlessly included in the tensor representation, thus allowing for efficiently solving the joint system.",
+      "通常、各反応は個別の速度定数によって支配されるため、パラメータをテンソル表現に円滑に組み込むことができ、それによって連立システムを効率的に解ける。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Since typically every reaction is governed by an individual rate constant, the parameters can be seamlessly included in the tensor representation, thus allowing for efficiently solving the joint system.",
+          "ja": "通常、各反応は個別の速度定数によって支配されるため、パラメータをテンソル表現に円滑に組み込むことができ、それによって連立システムを効率的に解ける。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "joint",
+      "同時の、結合された",
+      "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+      "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "In this work, we suggest a framework for performing Bayesian inference tasks for the parameter-dependent CME by exploiting the so-called tensor-train (TT) decomposition27 to approximate the joint distribution over the CME states and parameters.",
+          "ja": "本研究では、いわゆるテンソルトレイン（TT）分解を利用してCMEの状態とパラメータの同時分布を近似し、パラメータ依存CMEに対するベイズ推論を行う枠組みを提案する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "system",
+      "系、システム",
+      "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+      "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "The parameter dependence is expressed by means of a B-spline basis expansion, and a Galerkin formulation is employed to derive the multilinear system with respect to the full tensor.",
+          "ja": "パラメータ依存性はBスプライン基底展開によって表現し、ガラーキン法による定式化を用いて、完全なテンソルに関する多重線形システムを導出する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "smoothing",
+      "平滑化",
+      "Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.",
+      "続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.",
+          "ja": "続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "synthetic",
+      "合成の",
+      "single forward–backward pass, as demonstrated on several synthetic examples.",
+      "いくつかの人工的な例で示すように、前向き・後ろ向きの1回のパスで処理できる。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "single forward–backward pass, as demonstrated on several synthetic examples.",
+          "ja": "いくつかの人工的な例で示すように、前向き・後ろ向きの1回のパスで処理できる。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "Subsequently",
+      "その後、続いて",
+      "Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.",
+      "続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "Subsequently, we exploit the TT format of the parameter-dependent CME for inference tasks, such as filtering, smoothing, and parameter identification.",
+          "ja": "続いて、フィルタリング、平滑化、パラメータ同定などの推論タスクに、パラメータ依存CMEのTT形式を活用する。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "validate",
+      "検証する",
+      "V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.",
+      "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.",
+          "ja": "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ],
+    [
+      "showcase",
+      "示す、実証して見せる",
+      "V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.",
+      "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。",
+      "2021_TT approximation of the CME and parameter inference",
+      "1",
+      [
+        {
+          "source": "2021_TT approximation of the CME and parameter inference",
+          "page": "1",
+          "en": "V, where we validate the TT-based CME solver and showcase the benefits of performing inference in the TT format.",
+          "ja": "第V節では、TTベースのCMEソルバーを検証し、TT形式で推論を行う利点を示す。"
+        }
+      ],
+      [
+        "2021_TT approximation of the CME and parameter inference"
+      ]
+    ]
+  ],
+  "mastered": [
+    "Subsequently",
+    "likelihood function"
+  ]
+}
