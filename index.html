@@ -51,7 +51,90 @@ main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;d
 #editToggle{grid-column:1/-1}
 #editBox{overflow:visible}
 .hidden{display:none!important}
-\n</style></head><body>
+\n
+/* UI revision: clickable statistics, expandable list, compact answer controls */
+.stats{gap:8px}
+.stat{border:0;cursor:pointer;min-width:0}
+.stat:focus-visible,.itemHead:focus-visible{outline:3px solid #7aa7df;outline-offset:2px}
+#studyToolbar{display:none}
+.studyControls{gap:7px}
+#editToggle{width:100%;margin:0}
+#grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#grade button{width:100%;min-height:46px}
+#hideAnswerRow{display:block}
+#hideAnswerRow button{width:100%}
+.itemExpandable{display:block;padding:0;border-top:1px solid #edf0f5}
+.itemHead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:transparent;padding:12px 2px;border-radius:8px}
+.itemHead .itemMain b{font-size:15px}
+.itemHead .itemMain small{font-size:13px}
+.expandMark{color:var(--blue);font-size:20px;flex-shrink:0;padding:0 8px}
+.itemDetail{padding:0 8px 13px 10px}
+.listExample{border-top:1px solid #edf0f5;padding:8px 0}
+.listExample p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}
+.listExample .en{font-weight:600}
+.listExample .ja{font-size:13px;color:#536176}
+.listPapers{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0}
+.learnFromList{background:#edf3fb;color:#173b68;padding:8px 12px;font-size:13px}
+#items{width:100%}
+
+
+/* UI微調整：ボタン配置と境界線 */
+#grade.actions{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  width:100%;
+  gap:9px;
+}
+#grade.actions button{display:block;width:100%;min-width:0}
+#editToggle{
+  background:#f1f4f8 !important;
+  color:#44536a !important;
+  border:1px solid #d7dee8 !important;
+  box-shadow:none !important;
+  font-weight:500;
+}
+button, select{border:1px solid #d5dce6}
+button.primary{border:1px solid #1f528f}
+#unmaster,#hideAnswer,#prev,#next,
+#exportVocab,#importVocab,#choosePdfCsv,
+#listPrev,#listNext,.learnFromList{
+  border:1px solid #d3dbe6 !important;
+}
+#grade button,#hideAnswerRow button,.navActions button,
+.syncbuttons button,.pagination button{
+  box-shadow:0 1px 2px rgba(16,35,63,.04);
+}
+
+
+
+/* 最終修正：学習判定ボタンを必ず2列にし、上部タブを淡色に戻す */
+#grade.actions{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch;
+}
+#grade.actions #unmaster,
+#grade.actions #master{
+  grid-column:auto !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+}
+.appNav button{
+  background:#edf3fb !important;
+  color:#173b68 !important;
+  border:1px solid #d5dce6 !important;
+  box-shadow:0 1px 2px rgba(16,35,63,.04);
+}
+.appNav button.active{
+  background:#dce8f6 !important;
+  color:#102f55 !important;
+  border-color:#c5d4e6 !important;
+  font-weight:750;
+}
+
+</style></head><body>
 <header>
 <h1>論文単語帳</h1>
 <nav class="appNav" aria-label="画面切り替え">
@@ -62,14 +145,15 @@ main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;d
 </header>
 <main>
 <div id="studyView">
-<div class="stats"><div class="stat"><b id="total">35</b><small>全単語</small></div><div class="stat"><b id="known">0</b><small>覚えた</small></div><div class="stat"><b id="left">35</b><small>未習得</small></div></div>
-<div class="toolbar" id="studyToolbar"><button class="primary" id="shuffle">🔀 シャッフル</button><button id="unlearned">未習得だけ</button><button id="all">全単語</button><button id="openList">📚 単語一覧</button><button id="openData">📂 データ管理</button></div>
+<div class="stats"><button type="button" class="stat" id="statTotal"><b id="total">35</b><small>全単語</small></button><button type="button" class="stat" id="statKnown"><b id="known">0</b><small>覚えた</small></button><button type="button" class="stat" id="statLeft"><b id="left">35</b><small>未習得</small></button></div>
+
 <section class="card">
 <div><div class="count" id="count"></div><div class="term" id="term"></div><div class="meaning hidden" id="meaning"></div><div class="example" id="example"><p class="en" id="en"></p><p class="ja" id="ja"></p><p class="ja" id="sourceInfo"></p><div class="editbox hidden" id="editBox"><label>日本語訳<input id="editMeaning" type="text" placeholder="日本語訳を入力"></label><label>例文の日本語訳<textarea id="editJa" placeholder="例文の訳を入力"></textarea></label><button type="button" id="saveEdit">訳を保存</button><span class="status" id="editStatus"></span></div></div></div>
 <div class="studyControls">
+<button class="primary wide hidden" id="editToggle">編集する</button>
 <button class="primary wide" id="reveal">答えを見る</button>
 <div class="actions hidden" id="grade">
-<button id="editToggle">編集する</button>
+<button id="unmaster">未習得</button>
 <button class="primary" id="master">覚えた ✓</button>
 </div>
 <div class="actions hidden" id="hideAnswerRow">
@@ -83,7 +167,6 @@ main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;d
 </section>
 </div>
 <section id="listPage" class="sync hidden">
-<button id="backStudyTop" class="primary wide">学習画面に戻る</button>
 <h2>📚 単語一覧</h2>
 <div class="listTools">
 <input id="listSearch" type="search" placeholder="英語・日本語訳で検索">
@@ -99,7 +182,6 @@ main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;d
 <div class="pagination">
 <button id="listPrev">← 前の20語</button><span id="pageInfo" aria-live="polite"></span><button id="listNext">次の20語 →</button>
 </div>
-<button id="backStudy" class="primary wide">学習画面に戻る</button>
 </section>
 <section class="sync hidden" id="dataPage">
 <h2>📂 データ管理</h2>
@@ -116,7 +198,6 @@ main{height:calc(100dvh - 91px);max-height:calc(100dvh - 91px);overflow:hidden;d
 <input id="vocabFile" type="file" accept=".json,application/json">
 <div class="status" id="dataStatus" role="status" aria-live="polite"></div>
 </div>
-<button id="backStudyData" class="primary wide">学習画面に戻る</button>
 </section>
 
 </main>
@@ -175,7 +256,15 @@ const $=id=>document.getElementById(id);
 function current(){return words[order[pos]]}
 function updateStats(){$('total').textContent=words.length;$('known').textContent=mastered.length;$('left').textContent=words.length-mastered.length}
 function render(){
- if(!order.length)return;
+ if(!order.length){
+  $('count').textContent='該当する単語はありません';
+  $('term').textContent='表示する単語がありません';
+  $('meaning').classList.add('hidden');$('example').classList.add('hidden');
+  $('reveal').classList.add('hidden');$('grade').classList.add('hidden');
+  $('hideAnswerRow').classList.add('hidden');$('editToggle').classList.add('hidden');
+  updateStats();return;
+ }
+ $('example').classList.remove('hidden');
  const w=current();shown=false;
  $('count').textContent=`${pos+1} / ${order.length}`;
  $('term').textContent=w[0];$('meaning').textContent=w[1]||'（日本語訳未入力）';$('meaning').classList.add('hidden');
@@ -184,7 +273,7 @@ function render(){
  $('en').innerHTML=ex.map(x=>`<div class="exampleEntry">${highlightTerm(x.en||'',w[0])}</div>`).join('');
  $('ja').textContent='';
  $('sourceInfo').textContent='出典：'+[...new Set([...(w[7]||[]),...ex.map(x=>x.source).filter(Boolean)])].join(' ／ ');
- $('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
+ $('editBox').classList.add('hidden');$('editToggle').textContent='編集する';$('editToggle').classList.add('hidden');
  $('reveal').classList.remove('hidden');$('grade').classList.add('hidden');$('hideAnswerRow').classList.add('hidden');
  $('items').replaceChildren();updateStats();
 }
@@ -195,7 +284,7 @@ function reveal(){
  $('ja').textContent=ex.map(x=>x.ja||'').filter(Boolean).join('\\n\\n');
  $('editMeaning').value=w[1]||'';$('editJa').value=w[3]||'';$('editStatus').textContent='';
  $('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
- $('reveal').classList.add('hidden');$('grade').classList.remove('hidden');$('hideAnswerRow').classList.remove('hidden');
+ $('reveal').classList.add('hidden');$('editToggle').classList.remove('hidden');$('grade').classList.remove('hidden');$('hideAnswerRow').classList.remove('hidden');
 }
 function move(d){pos=(pos+d+order.length)%order.length;render()}
 function hideAnswer(){
@@ -203,7 +292,7 @@ function hideAnswer(){
  $('meaning').classList.add('hidden');$('meaning').textContent='';
  $('en').innerHTML=getExamples(current()).map(x=>`<div class="exampleEntry">${highlightTerm(x.en||'',current()[0])}</div>`).join('');
  $('ja').textContent='';$('editBox').classList.add('hidden');$('editToggle').textContent='編集する';
- $('grade').classList.add('hidden');$('hideAnswerRow').classList.add('hidden');$('reveal').classList.remove('hidden');
+ $('grade').classList.add('hidden');$('hideAnswerRow').classList.add('hidden');$('editToggle').classList.add('hidden');$('reveal').classList.remove('hidden');
 }
 $('reveal').onclick=reveal;$('hideAnswer').onclick=hideAnswer;$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
 $('editToggle').onclick=()=>{const box=$('editBox');const open=box.classList.contains('hidden');box.classList.toggle('hidden',!open);$('editToggle').textContent=open?'編集を閉じる':'編集する';};
@@ -216,7 +305,7 @@ function renderListOnly(){
  papers.forEach(p=>filter.add(new Option(p,p)));filter.value=papers.includes(old)?old:'';
  const data=words.map((w,i)=>({w,i})).filter(o=>{
   const ex=getExamples(o.w),src=[...(o.w[7]||[]),...ex.map(x=>x.source)].join(' ');
-  return (!paper||src.split(' ').includes(paper)||src.includes(paper))&&(!q||(o.w[0]+' '+o.w[1]+' '+ex.map(x=>x.en+' '+x.ja).join(' ')+' '+src).toLowerCase().includes(q));
+  return (!paper||src.includes(paper))&&(!q||(o.w[0]+' '+o.w[1]+' '+ex.map(x=>x.en+' '+x.ja).join(' ')+' '+src).toLowerCase().includes(q));
  });
  data.sort((a,b)=>sort==='termDesc'?b.w[0].localeCompare(a.w[0]):sort==='meaning'?a.w[1].localeCompare(b.w[1]):sort==='paper'?((a.w[7]||[])[0]||'').localeCompare((b.w[7]||[])[0]||'')||a.w[0].localeCompare(b.w[0]):sort==='mastered'?(mastered.includes(a.w[0])-mastered.includes(b.w[0]))||a.w[0].localeCompare(b.w[0]):a.w[0].localeCompare(b.w[0]));
  const pageSize=20,totalPages=Math.max(1,Math.ceil(data.length/pageSize));
@@ -224,24 +313,50 @@ function renderListOnly(){
  const pageItems=data.slice(listPageNumber*pageSize,(listPageNumber+1)*pageSize);
  $('items').replaceChildren();
  pageItems.forEach(({w,i})=>{
-  const item=document.createElement('div');item.className='item';
-  const left=document.createElement('span');left.className='itemMain';
+  const item=document.createElement('article');item.className='item itemExpandable';
+  const head=document.createElement('button');head.type='button';head.className='itemHead';
+  const main=document.createElement('span');main.className='itemMain';
   const term=document.createElement('b');term.textContent=w[0];
   const meaning=document.createElement('small');meaning.textContent=w[1]||'（日本語訳未入力）';
-  const examples=document.createElement('small');examples.textContent=getExamples(w).map(x=>x.en).filter(Boolean).join(' ／ ');
-  const tags=document.createElement('small');tags.textContent='論文：'+[...new Set([...(w[7]||[]),...getExamples(w).map(x=>x.source).filter(Boolean)])].join('、');
-  left.append(term,meaning,examples,tags);
-  const right=document.createElement('button');right.type='button';right.textContent=mastered.includes(w[0])?'✓ 覚えた':'学習する';
-  right.onclick=()=>{onlyNew=false;order=words.map((_,n)=>n);pos=order.indexOf(i);showStudy();render();};
-  item.append(left,right);$('items').append(item);
+  main.append(term,meaning);
+  const marker=document.createElement('span');marker.className='expandMark';marker.textContent='＋';
+  head.append(main,marker);
+  const detail=document.createElement('div');detail.className='itemDetail hidden';
+  const ex=getExamples(w);
+  ex.forEach(x=>{
+   const entry=document.createElement('div');entry.className='listExample';
+   const en=document.createElement('p');en.className='en';en.innerHTML=highlightTerm(x.en||'',w[0]);
+   const ja=document.createElement('p');ja.className='ja';ja.textContent=x.ja||'';
+   entry.append(en);if(x.ja)entry.append(ja);detail.append(entry);
+  });
+  const tags=document.createElement('p');tags.className='listPapers';
+  tags.textContent='論文：'+[...new Set([...(w[7]||[]),...ex.map(x=>x.source).filter(Boolean)])].join('、');
+  detail.append(tags);
+  const learn=document.createElement('button');learn.type='button';learn.className='learnFromList';learn.textContent='この単語を学習する';
+  learn.onclick=()=>{onlyNew=false;order=words.map((_,n)=>n);pos=order.indexOf(i);showStudy();render();};
+  detail.append(learn);
+  head.onclick=()=>{const open=detail.classList.contains('hidden');detail.classList.toggle('hidden',!open);marker.textContent=open?'−':'＋';};
+  item.append(head,detail);$('items').append(item);
  });
  $('pageInfo').textContent=`${listPageNumber+1} / ${totalPages} ページ（${data.length}語）`;
  $('listPrev').disabled=listPageNumber===0;$('listNext').disabled=listPageNumber>=totalPages-1;updateStats();
 }
-$('master').onclick=()=>{let i=order[pos];if(!mastered.includes(words[i][0]))mastered.push(words[i][0]);saveMastered();if(onlyNew){order=order.filter(x=>x!==i);pos=pos%Math.max(1,order.length);if(!order.length){$('term').textContent='未習得の単語はありません！';$('meaning').classList.add('hidden');$('example').classList.add('hidden');$('count').textContent='完了';$('reveal').classList.add('hidden');$('grade').classList.add('hidden');updateStats();return}}else move(1);render()};
-$('shuffle').onclick=()=>{order.sort(()=>Math.random()-.5);pos=0;render()};
-$('unlearned').onclick=()=>{onlyNew=true;order=words.map((_,i)=>i).filter(i=>!mastered.includes(words[i][0]));pos=0;render()};
-$('all').onclick=()=>{onlyNew=false;order=words.map((_,i)=>i);pos=0;render()};
+function setMastered(isMastered){
+ const i=order[pos],term=words[i][0];
+ mastered=mastered.filter(x=>x!==term);
+ if(isMastered)mastered.push(term);
+ saveMastered();updateStats();
+}
+$('master').onclick=()=>{setMastered(true);if(onlyNew){order=order.filter(x=>x!==order[pos]);pos=pos%Math.max(1,order.length);if(!order.length){$('term').textContent='未習得の単語はありません！';$('meaning').classList.add('hidden');$('example').classList.add('hidden');$('count').textContent='完了';$('reveal').classList.add('hidden');$('grade').classList.add('hidden');updateStats();return;}}else move(1);render();};
+$('unmaster').onclick=()=>{setMastered(false);render();};
+function setStudyFilter(mode){
+ onlyNew=mode==='left';
+ order=words.map((_,i)=>i).filter(i=>mode==='left'?!mastered.includes(words[i][0]):mode==='known'?mastered.includes(words[i][0]):true);
+ pos=0;showStudy();render();
+}
+$('statTotal').onclick=()=>setStudyFilter('all');
+$('statKnown').onclick=()=>setStudyFilter('known');
+$('statLeft').onclick=()=>setStudyFilter('left');
 // PDF抽出CSVの読み込み。引用符・改行を含むCSVにも対応
 $('choosePdfCsv').onclick=()=>$('pdfCsvFile').click();
 function parseCSV(text){
@@ -316,7 +431,6 @@ function showStudy(){setView('study');}
 $('navStudy').onclick=showStudy;
 $('navList').onclick=showList;
 $('navData').onclick=showData;
-$('openList').onclick=showList;$('openData').onclick=showData;
 $('listSearch').addEventListener('input',()=>{listPageNumber=0;renderListOnly();});
 $('listSort').addEventListener('change',()=>{listPageNumber=0;renderListOnly();});
 $('paperFilter').addEventListener('change',()=>{listPageNumber=0;renderListOnly();});
